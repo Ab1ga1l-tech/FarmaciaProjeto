@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistema de Estoque{% endblock %}</title>
+
+    <!-- CSS principal -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Google Fonts (opcional) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">💊 Estoque Inteligente</div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}">🏠 Início</a></li>
+                <li><a href="{{ url_for('cadastro_item') }}">📋 Cadastrar Item</a></li>
+                <li><a href="{{ url_for('alertas') }}">⚠️ Alertas</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+        {% block content %}
+        <!-- O conteúdo específico de cada página será injetado aqui -->
+        {% endblock %}
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <p>© {{ current_year or 2025 }} - Sistema de Controle de Estoque Farmacêutico</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts_extra %}{% endblock %}
+</body>
+</html>
